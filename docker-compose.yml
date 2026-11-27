@@ -6,7 +6,7 @@ name: oryn-gateway
 
 services:
   traefik:
-    image: traefik:v3.1
+    image: traefik:v3.6   # v3.1 kann nicht mit Docker 29 (API zu alt), seit 26.11.2026 v3.6
     container_name: traefik
     restart: unless-stopped
     command:

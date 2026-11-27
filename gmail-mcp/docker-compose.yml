@@ -7,6 +7,8 @@ services:
   gmail-mcp:
     image: ghcr.io/open-webui/mcpo:main
     container_name: gmail-mcp
+    # mcpo:main läuft seit 25.11.2026 als UID 1000, Credentials liegen unter /root
+    user: "0:0"
     restart: unless-stopped
     environment:
       # gleiche Keys-Datei wie bisher (Gmail API + Calendar API im Projekt aktiv)
