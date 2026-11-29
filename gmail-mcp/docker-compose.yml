@@ -35,8 +35,43 @@ services:
       - 127.0.0.1:${GOOGLE_AUTH_PORT:-8001}:${GOOGLE_AUTH_PORT:-8001}
     volumes:
       - ${USERPROFILE}/.gmail-mcp:/root/.gmail-mcp
+      # heruntergeladene Anhänge, gemeinsam mit gmail-attachments (liest sie als Text)
+      - attachments:/root/.workspace-mcp/attachments
     networks:
       - proxy
+
+  # Anhang als Text: liest die von get_gmail_attachment_content gespeicherten Dateien (PDF, Text)
+  # und gibt den Text zurück, damit Modelle PDFs ohne Shell lesen können.
+  # Open WebUI (Typ OpenAPI): http://gmail-attachments:8000, Bearer = MCPO_API_KEY
+  gmail-attachments:
+    image: ghcr.io/open-webui/mcpo:main
+    container_name: gmail-attachments
+    # Anhänge werden von gmail-mcp (root) mit Rechten 600 gespeichert
+    user: "0:0"
+    restart: unless-stopped
+    environment:
+      ATTACHMENTS_DIR: /attachments
+    command:
+      - --port=8000
+      - --api-key=${MCPO_API_KEY:?MCPO_API_KEY in .env setzen}
+      - --
+      - uv
+      - run
+      - --no-project
+      - --with
+      - mcp
+      - --with
+      - pypdf==5.9.0
+      - python
+      - /srv/server.py
+    volumes:
+      - ./attachment-text/server.py:/srv/server.py:ro
+      - attachments:/attachments:ro
+    networks:
+      - proxy
+
+volumes:
+  attachments:
 
 networks:
   proxy:
