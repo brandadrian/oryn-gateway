@@ -5,10 +5,13 @@ services:
     image: portainer/portainer-ce:2.45.4
     container_name: portainer
     restart: unless-stopped
+    # Admin-Passwort vorgegeben -> kein Setup-Token, keine 5-Minuten-Sperre (Datei nicht im Git)
+    command: ["--admin-password-file", "/run/secrets/portainer_admin", "--no-setup-token"]
     ports:
       - "127.0.0.1:9443:9443"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - portainer_data:/data
+      - ./admin-password.txt:/run/secrets/portainer_admin:ro
 volumes:
   portainer_data:

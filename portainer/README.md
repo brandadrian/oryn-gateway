@@ -6,5 +6,5 @@ Web-UI für Docker auf brand-ubuntu. Nur lokal: https://localhost:9443 (selbstsi
 docker compose up -d
 ```
 
-Beim ersten Öffnen innerhalb von ~5 Minuten ein Admin-Passwort setzen, sonst sperrt sich Portainer.
-Dann `docker restart portainer` und erneut öffnen.
+Login: `admin`, Passwort steht in `admin-password.txt` (nicht im Git, wird per `--admin-password-file` gesetzt).
+Dadurch gibt es keinen Setup-Token und keine 5-Minuten-Sperre. Neu aufsetzen: `docker compose down -v && docker compose up -d`.
