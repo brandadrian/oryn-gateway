@@ -1,0 +1,14 @@
+# Portainer CE – Docker-Web-UI, nur Linux-PC, nur lokal (https://localhost:9443)
+name: portainer
+services:
+  portainer:
+    image: portainer/portainer-ce:2.45.4
+    container_name: portainer
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9443:9443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer_data:/data
+volumes:
+  portainer_data:
