@@ -64,6 +64,7 @@ whoami/    Beispiel-App (zeigt Request-Infos)
 website/   Beispiel-App (statische HTML-Seite mit nginx)
 shopware-launcher/  Web-App zum Starten von Shopware-Instanzen (dockware)
 shopware-launcher-dotnet/  dasselbe in ASP.NET Core 10 (nur eine Variante laufen lassen)
+portainer/ Nur Linux-PC: Portainer CE (Docker-Web-UI), https://localhost:9443, nur lokal
 docs/      Detail-Dokumentation
 ```
 
@@ -111,4 +112,5 @@ Nach Änderungen an Labels immer: `docker compose up -d --force-recreate`
 | LLM-API von aussen, Modelle, Monitoring, Open WebUI | Repo [oryn-ai-portal](https://github.com/brandadrian/oryn-ai-portal) |
 | Shopware-Launcher | [docs/shopware-launcher.md](docs/shopware-launcher.md) |
 | Shopware-Launcher (.NET) | [docs/shopware-launcher-dotnet.md](docs/shopware-launcher-dotnet.md) |
+| Portainer (Linux, Docker-Web-UI) | [portainer/README.md](portainer/README.md) |
 | Troubleshooting | [docs/troubleshooting.md](docs/troubleshooting.md) |
